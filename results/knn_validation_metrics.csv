@@ -1,0 +1,2 @@
+Modèle,Accuracy,Precision,Recall,F1-Score,Meilleurs paramètres
+HOG + KNN,0.5415472779369628,0.5967279069620155,0.5415472779369628,0.5180999483486766,"{'classifier__metric': 'manhattan', 'classifier__n_neighbors': 5, 'classifier__weights': 'distance'}"

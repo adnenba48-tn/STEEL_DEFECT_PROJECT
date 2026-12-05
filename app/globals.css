@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --sv-bg: #070b11;
+  --sv-surface: #0c121c;
+  --sv-surface-elevated: #111a28;
+  --sv-border: rgba(56, 189, 248, 0.16);
+  --sv-border-strong: rgba(34, 211, 238, 0.34);
+  --sv-cyan: #22d3ee;
+  --sv-blue: #3b82f6;
+  --sv-text: #f1f5f9;
+  --sv-text-secondary: #cbd5e1;
+  --sv-text-muted: #94a3b8;
+  --sv-scrollbar-track: #0b111b;
+  --sv-scrollbar-thumb: #334155;
+  accent-color: var(--sv-cyan);
+  scrollbar-color: var(--sv-scrollbar-thumb) var(--sv-scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--sv-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--sv-scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+html {
+  background-color: var(--sv-bg);
+  color: var(--sv-text);
+  line-height: 1.5;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-block-size: 100dvh;
+  background-color: var(--sv-bg);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 18% 0%, rgba(34, 211, 238, 0.08), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(59, 130, 246, 0.09), transparent 60%);
+  color: var(--sv-text);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  text-align: start;
+}
+
+/* Balanced headings and readable long-form text */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Visually hidden utility keeping focusable skip-links visible on focus */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #0e7490;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 2px solid #67e8f9;
+}
+
+/* High-contrast keyboard focus ring */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+/* Subtle industrial grid backdrop */
+.industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Glass surface panel */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(17, 26, 40, 0.86), rgba(10, 15, 24, 0.92));
+  border: 1px solid var(--sv-border);
+  backdrop-filter: blur(12px);
+}
+
+.glass-panel-strong {
+  background: linear-gradient(145deg, rgba(17, 29, 46, 0.92), rgba(9, 14, 23, 0.96));
+  border: 1px solid var(--sv-border-strong);
+  backdrop-filter: blur(14px);
+}
+
+.fluid-hero-title {
+  font-size: clamp(1.9rem, 1.25rem + 2.5vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.fluid-page-title {
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+.animate-scanline {
+  animation: scanline 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-scanline {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Windows Forced Colors (High Contrast) support */
+@media (forced-colors: active) {
+  .glass-panel,
+  .glass-panel-strong {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,56 @@
+# Dependencies
+/node_modules/
+/.pnp/
+.pnp.*
+.yarn/*
+
+# Next.js generated output
+/.next/
+/out/
+/build/
+*.tsbuildinfo
+/next-env.d.ts
+
+# Python environments, bytecode, and test/tool caches
+/.venv/
+/venv/
+/env/
+/ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+htmlcov/
+.coverage
+.coverage.*
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Large source assets are retained locally but distributed separately
+/dataset/
+/models/

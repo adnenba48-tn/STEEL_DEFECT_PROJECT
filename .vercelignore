@@ -1,0 +1,7 @@
+# Exclude heavy ML checkpoints and raw training corpus from Vercel deployment
+models
+dataset
+graphs
+dashboard
+.next
+node_modules

@@ -1,0 +1,4 @@
+Ensemble,Nombre de fichiers labels,Nombre d'annotations,Fichiers labels vides
+Train,1840,2848,7
+Valid,230,349,0
+Test,230,366,1
